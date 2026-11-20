@@ -3,8 +3,9 @@ class ProgressionManager:
         self.save_mgr = save_mgr
         self.combo = 0
         self.combo_timer = 0
-        self.max_combo_timer = 3.0 # seconds to lose combo
+        self.max_combo_timer = 4.0  # segundos até perder o combo
         self.combo_multiplier = 1.0
+        self.levels_gained = 0  # consumido pela interface para mostrar "LEVEL UP"
 
     def add_xp(self, base_xp):
         xp_gain = int(base_xp * self.combo_multiplier)
@@ -29,7 +30,7 @@ class ProgressionManager:
                 self.save_mgr.data["level"] += 1
                 # Give a reward for leveling up!
                 self.save_mgr.data["coins"] += current_level * 50
-                # Dispatch an event or set a flag here for the UI
+                self.levels_gained += 1
             else:
                 break
 
@@ -38,19 +39,19 @@ class ProgressionManager:
         xp_required = 1000 + (current_level - 1) * 200
         return self.save_mgr.data["xp"], xp_required
 
-    def eat_apple(self):
+    def eat_apple(self, base_xp=50, base_coins=5):
         self.combo += 1
         self.combo_timer = self.max_combo_timer
         
         # Calculate multiplier: x1.1 per combo step, max x5
-        self.combo_multiplier = min(5.0, 1.0 + (self.combo * 0.1))
+        self.combo_multiplier = min(5.0, 1.0 + ((self.combo - 1) * 0.1))
         
         if self.combo > self.save_mgr.data["max_combo"]:
             self.save_mgr.data["max_combo"] = self.combo
             
         # Base rewards
-        xp = self.add_xp(50)
-        coins = self.add_coins(5)
+        xp = self.add_xp(base_xp)
+        coins = self.add_coins(base_coins)
         return xp, coins
 
     def update(self, dt):

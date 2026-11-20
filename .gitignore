@@ -4,3 +4,5 @@ dist/
 *.spec
 data/
 *.pyc
+.venv/
+exported_audio/

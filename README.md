@@ -10,29 +10,43 @@ Desenvolvido em Python com o poder do `pygame-ce`, esse não é só mais um clon
 
 ## ✨ Features (O que tem de bom aqui?)
 
-- 🏎️ **Gameplay Fluida a 60 FPS:** Nada daquelas cobrinhas travadas. O movimento é responsivo e o grid cresce com você!
-- 💥 **Juice & Feel:** Efeitos de trepidação de tela (*screen shake*), explosões de partículas com gravidade e fricção, e textos de dano flutuantes!
-- 🛒 **Sistema de Loja e Skins:** Cansei da cobra verde. Aqui você junta *Coins* jogando e desbloqueia skins Épicas e Míticas (Matrix, Cyberpunk, Arco-Íris, Robótica) com efeitos visuais e renders procedurais.
-- 📈 **Progressão Real:** Ganhe XP, suba de nível, devore Maçãs Douradas e mantenha seu multiplicador de Combo alto pra maximizar os lucros!
-- 💾 **Auto-Save:** Tudo é salvo automaticamente em um arquivo `save.json`. Seus high-scores e moedas estão seguros.
-- 🎵 **Trilha Sonora e Efeitos Chiptune:** Todos gerados de forma procedural para dar aquela nostalgia de 8-bits!
+- 🏎️ **Movimento suave a 60 FPS:** a cobra desliza entre as casas (interpolação), com fila de comandos para curvas rápidas sem perder teclas.
+- 🎮 **3 Modos de jogo:** *Clássico* (paredes matam), *Infinito* (atravesse as bordas) e *Obstáculos* (blocos aparecem enquanto você cresce). Cada modo tem seu próprio recorde.
+- 🎵 **Trilha sonora chiptune original, sintetizada em tempo real:** uma música para o menu e outra para a partida, com troca suave (crossfade). O som de comer sobe de tom conforme o combo!
+- 💥 **Juice & Feel:** partículas, tremor de tela, flashes, textos flutuantes, contagem regressiva 3-2-1 e banners de *LEVEL UP* e *COMBO*.
+- 🍎 **Itens especiais:** Maçã Dourada (estrela, +pontos), Moeda (+moedas) e Relógio (câmera lenta por 6s). Itens bônus aparecem por tempo limitado.
+- 🛒 **Loja de Skins** com prévia animada de cada cobra (Neon, Zebra, Fogo, Gelo, Fantasma, Matrix, Robótica, Arco-Íris...).
+- 📈 **Progressão:** XP, níveis com recompensa em moedas e multiplicador de combo.
+- ⚙️ **Ajustes:** volume de música/efeitos, partículas, tremor de tela e tela cheia — tudo salvo.
+- ⌨️ **Tudo jogável só no teclado** (ou mouse).
 
 ---
 
 ## 🛠️ Como Jogar
 
-É muito simples rodar o projeto. Se você quer apenas jogar a experiência pura:
+### Linux (jeito fácil)
+Dê dois cliques no atalho **Snake Evolution** da Área de Trabalho, ou rode:
+```bash
+./jogar.sh
+```
+Na primeira vez ele cria um ambiente virtual (`.venv`) e instala as dependências sozinho.
 
-1. Instale os requisitos (basicamente o Pygame-CE):
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Rode o jogo principal:
-   ```bash
-   python main.py
-   ```
+### Manual
+```bash
+pip install -r requirements.txt   # pygame-ce + numpy
+python main.py
+```
 
-*(Ou vá na pasta `dist/Snake Evolution` e abra o `.exe` caso você já tenha compilado o jogo!)*
+### Controles
+| Tecla | Ação |
+|---|---|
+| Setas / WASD | Mover a cobra / navegar nos menus |
+| ◄ ► no menu | Trocar o modo de jogo |
+| Enter / Espaço | Confirmar |
+| Esc / P | Pausar |
+| M | Ligar/desligar o som |
+| F11 | Tela cheia |
+| R (Game Over) | Jogar de novo |
 
 ---
 
@@ -45,7 +59,7 @@ Eu criei uma ferramenta à parte chamada `snake_godmode.py`. É um **Trainer Inj
 
 **Como iniciar o Modo Deus:**
 ```bash
-python snake_godmode.py
+python snake_godmode.py     # ou: ./jogar.sh --godmode  (ou o atalho "Snake Evolution God Mode" na Área de Trabalho)
 ```
 
 ### O que o Trainer faz?
@@ -64,7 +78,9 @@ Para os curiosos, o projeto foi dividido em módulos para não virar um código 
 - `main.py`: O coração do jogo (Máquina de Estados).
 - `game/`: Lógica pesada da cobra, maçãs, colisões e renderização das skins maravilhosas.
 - `game/effects.py`: O motor de física das partículas! 
-- `systems/`: Tudo que cuida de persistência (`save_manager.py`), loja, economia, áudio.
+- `systems/`: Persistência (`save_manager.py`), loja, economia e áudio.
+- `systems/synth.py`: O sintetizador chiptune que compõe as músicas e efeitos em tempo real (use `python generate_audio.py` para exportar em WAV).
+- `config.py`: Constantes (tamanho da tela, velocidade, modos de jogo).
 - `ui/`: Menus, botões e telas bonitinhas usando a fonte Press Start 2P.
 
 ---
